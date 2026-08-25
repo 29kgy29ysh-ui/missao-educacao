@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Missão Educação</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="jogo">
+
+    <!-- ============================= -->
+    <!-- MENU -->
+    <!-- ============================= -->
+
+    <section id="menu" class="tela ativa">
+
+        <div class="icone">🎓</div>
+
+        <h1>Missão Educação</h1>
+
+        <p>
+            Aprenda, corra e cuide do planeta!
+        </p>
+
+        <!-- NOME DO JOGADOR -->
+
+        <div class="nome-jogador">
+
+            <label for="nomeJogador">
+                👤 Digite seu nome:
+            </label>
+
+            <input
+                type="text"
+                id="nomeJogador"
+                maxlength="20"
+                placeholder="Seu nome"
+            >
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <span>🧮</span>
+                <h3>Matemática</h3>
+                <p>Resolva os desafios.</p>
+            </div>
+
+            <div class="card">
+                <span>🧼</span>
+                <h3>Higiene</h3>
+                <p>Aprenda sobre limpeza.</p>
+            </div>
+
+            <div class="card">
+                <span>🤝</span>
+                <h3>Inclusão</h3>
+                <p>Aprenda sobre respeito.</p>
+            </div>
+
+        </div>
+
+        <button
+            class="botao"
+            onclick="iniciarJogo()"
+        >
+            🚀 COMEÇAR
+        </button>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- PERGUNTAS -->
+    <!-- ============================= -->
+
+    <section id="jogo" class="tela">
+
+        <div class="topo">
+
+            <div>
+                ⭐ Pontos:
+                <strong id="pontos">0</strong>
+            </div>
+
+            <div>
+                ❤️ Vidas:
+                <strong id="vidas">6</strong>
+            </div>
+
+        </div>
+
+        <div class="progresso">
+            <div id="barraProgresso"></div>
+        </div>
+
+        <div class="fase">
+
+            <span id="iconeFase">🧮</span>
+
+            <span id="nomeFase">
+                Matemática
+            </span>
+
+        </div>
+
+        <div class="pergunta">
+
+            <h2 id="textoPergunta">
+                Pergunta
+            </h2>
+
+            <div id="opcoes"></div>
+
+        </div>
+
+        <p id="mensagem"></p>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- CORRIDA -->
+    <!-- ============================= -->
+
+    <section id="corrida" class="tela">
+
+        <div class="corrida-topo">
+
+            <h1>🏃 Corrida da Limpeza</h1>
+
+            <div class="estatisticas">
+
+                ❤️ Vidas:
+                <strong id="vidasCorrida">6</strong>
+
+                &nbsp;&nbsp;
+
+                🗑️ Coletados:
+                <strong id="lixosColetados">0</strong>
+
+                &nbsp;&nbsp;
+
+                ⭐ Pontos:
+                <strong id="pontosCorrida">0</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- ÁREA DA CORRIDA -->
+
+        <div
+            id="areaCorrida"
+            class="area-corrida"
+        >
+
+            <!-- BONECO -->
+
+            <div
+                id="jogador"
+                class="jogador"
+            >
+                🧍
+            </div>
+
+
+            <!-- OBSTÁCULOS -->
+
+            <div
+                class="obstaculo obstaculo1"
+            ></div>
+
+            <div
+                class="obstaculo obstaculo2"
+            ></div>
+
+            <div
+                class="obstaculo obstaculo3"
+            ></div>
+
+            <div
+                class="obstaculo obstaculo4"
+            ></div>
+
+            <div
+                class="obstaculo obstaculo5"
+            ></div>
+
+        </div>
+
+
+        <p id="instrucaoCorrida">
+
+            🧍 Use as setas ou W A S D
+            para movimentar o boneco,
+            pegar os lixos e desviar
+            dos obstáculos!
+
+        </p>
+
+
+        <!-- CONTROLES -->
+
+        <div class="controles">
+
+            <button
+                onclick="moverJogador('cima')"
+            >
+                ⬆️
+            </button>
+
+            <br>
+
+            <button
+                onclick="moverJogador('esquerda')"
+            >
+                ⬅️
+            </button>
+
+            <button
+                onclick="moverJogador('baixo')"
+            >
+                ⬇️
+            </button>
+
+            <button
+                onclick="moverJogador('direita')"
+            >
+                ➡️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- LIXEIRAS -->
+    <!-- ============================= -->
+
+    <section id="lixeiras" class="tela">
+
+        <h1>🗑️ Separe o Lixo!</h1>
+
+        <p>
+            Leia o nome do lixo e descubra
+            em qual lixeira ele deve ser colocado.
+        </p>
+
+
+        <div class="lixo-selecao">
+
+            <div class="lixo-grande">
+
+                <div id="emojiLixoAtual">
+                    🗑️
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SOMENTE O NOME -->
+
+        <h2 id="nomeLixo"></h2>
+
+
+        <!-- LIXEIRAS -->
+
+        <div class="lixeiras">
+
+            <button
+                class="lixeira amarelo"
+                onclick="escolherLixeira('plastico')"
+            >
+                🟨
+            </button>
+
+
+            <button
+                class="lixeira azul"
+                onclick="escolherLixeira('papel')"
+            >
+                🟦
+            </button>
+
+
+            <button
+                class="lixeira verde"
+                onclick="escolherLixeira('vidro')"
+            >
+                🟩
+            </button>
+
+
+            <button
+                class="lixeira vermelho"
+                onclick="escolherLixeira('metal')"
+            >
+                🟥
+            </button>
+
+        </div>
+
+
+        <p id="mensagemLixeira"></p>
+
+    </section>
+
+
+    <!-- ============================= -->
+    <!-- RESULTADO -->
+    <!-- ============================= -->
+
+    <section id="resultado" class="tela">
+
+        <div class="trofeu">
+            🏆
+        </div>
+
+        <h1>
+            Missão concluída!
+        </h1>
+
+        <p id="saudacaoFinal"></p>
+
+        <div class="resultado-box">
+
+            <h2>
+                ⭐ Pontuação Final
+            </h2>
+
+            <div id="pontuacaoFinal">
+                0 pontos
+            </div>
+
+            <div id="medalha">
+                🥉
+            </div>
+
+            <p id="mensagemFinal"></p>
+
+        </div>
+
+        <button
+            class="botao"
+            onclick="voltarMenu()"
+        >
+            🔄 JOGAR NOVAMENTE
+        </button>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
